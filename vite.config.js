@@ -14,7 +14,7 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5173,
     strictPort: true,
-    open: true,       // اختیاری: auto open browser
+    open: false,
     proxy: {
       '/api': 'http://127.0.0.1:3017',
     },
@@ -23,6 +23,7 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5273,
     strictPort: true,
+    open: false,
     allowedHosts: ['bina-pardazesh.ir', 'www.bina-pardazesh.ir'],
   },
 })

@@ -302,6 +302,32 @@ export default function TwoDMobile({
             </p>
           )}
 
+          {item.resources?.length > 0 && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
+              {item.resources.map((resource) => (
+                <a
+                  key={resource.href}
+                  href={resource.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    padding: "8px 12px",
+                    borderRadius: 9,
+                    border: `1px solid ${lessonColor}`,
+                    color: lessonColor,
+                    fontWeight: 700,
+                    textDecoration: "none",
+                  }}
+                >
+                  📄 {resource.title}
+                </a>
+              ))}
+            </div>
+          )}
+
           {item.children?.length > 0 &&
             renderContentRecursive(item.children, depth + 1, number)}
         </section>

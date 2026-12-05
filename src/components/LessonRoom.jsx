@@ -144,6 +144,33 @@ function TopicTooltip({ topic, position, onClose, theme }) {
         </p>
       )}
 
+      {topic.resources?.length > 0 && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 18 }}>
+          {topic.resources.map((resource) => (
+            <a
+              key={resource.href}
+              href={resource.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "10px 16px",
+                borderRadius: 12,
+                border: `1px solid ${isDark ? "#38bdf8" : "#0284c7"}`,
+                color: isDark ? "#7dd3fc" : "#0369a1",
+                fontSize: "2.6rem",
+                fontWeight: 700,
+                textDecoration: "none",
+              }}
+            >
+              📄 {resource.title}
+            </a>
+          ))}
+        </div>
+      )}
+
       {/* زیرموضوع‌ها */}
       {topic.subtopics &&
         topic.subtopics.map((s, i) => (

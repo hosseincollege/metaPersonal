@@ -16,6 +16,7 @@ npm run dev
 ## ساختار فعلی
 
 - `src/lessons`: محتوای درسی و برنامهٔ ترم به شکل داده‌های ثابت.
+- ارائه محصول رهیار در درس اصول و فنون مذاکره در فایل `src/lessons/university/5- اصول و فنون مذاکره.js`، با متن گفتار هر اسلاید.
 - `src/components/TwoD` و `TwoDMobile`: مرور محتوای درسی در دسکتاپ و موبایل.
 - `src/components/NotesPanel.jsx` و `HomeNotesCenter.jsx`: ثبت و جست‌وجوی یادداشت‌ها و مهلت‌ها.
 - `server/index.js` و `database/schema.sql`: API و پایگاه دادهٔ یادداشت‌ها.

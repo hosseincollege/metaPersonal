@@ -62,6 +62,7 @@ export const normalizeRecursive = (items, path = "root") => {
         item?.subtopicContent
       ),
       color: item?.color || item?.accentColor || item?.themeColor || null,
+      resources: Array.isArray(item?.resources) ? item.resources : [],
       children,
     };
   });

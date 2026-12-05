@@ -153,6 +153,21 @@ export default function ClassroomSplitTwoD({
   const activeSection = sections[activeSectionIdx] || null;
   const units = activeSection?.children || [];
   const activeUnit = units[activeUnitIdx] || null;
+  const resourcesByTitle = useMemo(() => {
+    const resources = new Map();
+    for (const chapter of lesson?.chapters || []) {
+      for (const topic of chapter.topics || []) {
+        if (Array.isArray(topic.resources) && topic.resources.length > 0) {
+          resources.set(topic.title, topic.resources);
+        }
+      }
+    }
+    return resources;
+  }, [lesson]);
+  const activeUnitResources =
+    activeUnit?.resources?.length > 0
+      ? activeUnit.resources
+      : resourcesByTitle.get(activeUnit?.title) || [];
   useEffect(() => {
     if (!activeSection) return;
     setUnitSelectionBySection((previous) => ({ ...previous, [activeSection.id]: activeUnitIdx }));
@@ -411,6 +426,32 @@ export default function ClassroomSplitTwoD({
           </div>
 
           {item.content && <p style={styles.contentText}>{item.content}</p>}
+
+          {item.resources?.length > 0 && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
+              {item.resources.map((resource) => (
+                <a
+                  key={resource.href}
+                  href={resource.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "8px 14px",
+                    borderRadius: 10,
+                    border: `1px solid ${lessonColor}`,
+                    color: lessonColor,
+                    fontWeight: 700,
+                    textDecoration: "none",
+                  }}
+                >
+                  📄 {resource.title}
+                </a>
+              ))}
+            </div>
+          )}
 
           {item.children?.length > 0 &&
             renderContentRecursive(item.children, depth + 1, number)}
@@ -969,6 +1010,31 @@ export default function ClassroomSplitTwoD({
                   {activeUnit.title}
                 </h1>
                 {activeUnit.content && <p style={styles.contentText}>{activeUnit.content}</p>}
+                {activeUnitResources.length > 0 && (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12 }}>
+                    {activeUnitResources.map((resource) => (
+                      <a
+                        key={resource.href}
+                        href={resource.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 8,
+                          padding: "8px 14px",
+                          borderRadius: 10,
+                          border: `1px solid ${lessonColor}`,
+                          color: lessonColor,
+                          fontWeight: 700,
+                          textDecoration: "none",
+                        }}
+                      >
+                        📄 {resource.title}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </header>
 
               {renderContentRecursive(activeUnit.children)}

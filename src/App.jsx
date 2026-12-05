@@ -27,6 +27,7 @@ const normalizeLesson = (raw, key, title, color) => ({
       id: `t_${i}_${j}`,
       title: t.title,
       content: t.content,
+      resources: t.resources || [],
       subtopics: t.subtopics || [],
     })),
   })),
